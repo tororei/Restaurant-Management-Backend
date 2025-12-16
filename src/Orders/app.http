@@ -1,0 +1,48 @@
+### Get all orders
+GET http://localhost:3000/api/orders
+
+### Get order by ID
+GET http://localhost:3000/api/orders/1
+
+ Get orders by restaurant ID
+ ###
+GET http://localhost:3000/api/restaurants/1/orders
+
+### Get orders by customer ID
+GET http://localhost:3000/api/customers/1
+
+### Create new order
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "customer_id": 1,
+  "order_type": "delivery",
+  "total_amount": 45.99
+}
+
+### Update order
+PUT http://localhost:3000/api/orders/1
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "customer_id": 1,
+  "order_type": "delivery",
+  "status": "confirmed",
+  "total_amount": 45.99
+}
+
+### Update order status only
+PATCH http://localhost:3000/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "fulfilled"
+}
+
+### Delete order
+DELETE http://localhost:3000/api/orders/1
+
+

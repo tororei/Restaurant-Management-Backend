@@ -1,0 +1,80 @@
+### 👤 Register a regular user
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "email": "john@example.com",
+  "phone_number": "+1234567890",
+  "password": "password123"
+}
+
+### 🔐 Login as regular user
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 🚫 Regular user tries to get all users (SHOULD FAIL - 403)
+GET http://localhost:3000/api/users
+Authorization: Bearer <"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJlbWFpbCI6ImFkbWluQGtlbnlhZm9vZC5jby5rZSIsInVzZXJfdHlwZSI6ImFkbWluIiwiaWF0IjoxNzYzOTA0OTU5LCJleHAiOjE3NjQ1MDk3NTl9.J-ci0cmgx7wSJDlHcKm1nPRGJa2JHiSUkl2lDKRme88">
+
+### 🚫 Regular user tries to create user (SHOULD FAIL - 403)
+POST http://localhost:3000/api/users
+Authorization: Bearer <regular-user-token>
+Content-Type: application/json
+
+{
+  "first_name": "New",
+  "last_name": "User", 
+  "email": "new@example.com",
+  "phone_number": "+1234567891",
+  "password": "password123"
+}
+
+### ✅ Regular user gets own profile (SHOULD WORK)
+GET http://localhost:3000/api/auth/profile
+Authorization: Bearer <regular-user-token>
+
+### ✅ Regular user updates own profile (SHOULD WORK)
+PUT http://localhost:3000/api/auth/profile
+Authorization: Bearer <regular-user-token>
+Content-Type: application/json
+
+{
+  "first_name": "John Updated",
+  "last_name": "Doe",
+  "email": "john@example.com", 
+  "phone_number": "+1234567890"
+}
+
+### 👑 Login as admin (you need to create admin user first in database)
+POST http://localhost:3000/api/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123"
+}
+
+### ✅ Admin gets all users (SHOULD WORK)
+GET http://localhost:3000/api/users
+Authorization: Bearer <admin-token>
+
+### ✅ Admin creates new user (SHOULD WORK)  
+POST http://localhost:3000/api/users
+Authorization: Bearer <admin-token>
+Content-Type: application/json
+
+{
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "email": "jane@example.com",
+  "phone_number": "+1234567892",
+  "password": "password123",
+  "user_type": "user"
+}

@@ -1,0 +1,48 @@
+### Get all menu items
+GET http://localhost:3000/api/menu-items
+
+### Get menu item by ID
+GET http://localhost:3000/api/menu-items/1
+
+### Get menu items by restaurant ID
+GET http://localhost:3000/api/restaurants/1/menu-items
+
+### Get menu items by category ID
+GET http://localhost:3000/api/categories/1/menu-items
+
+### Create new menu item
+POST http://localhost:3000/api/menu-items
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "category_id": 1,
+  "name": "Margherita Pizza",
+  "description": "Classic pizza with tomato sauce, mozzarella, and basil",
+  "price": 12.99,
+  "is_available": true
+}
+
+### Update menu item
+PUT http://localhost:3000/api/menu-items/1
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "category_id": 1,
+  "name": "Margherita Pizza Large",
+  "description": "Large classic pizza with tomato sauce, mozzarella, and fresh basil",
+  "price": 15.99,
+  "is_available": true
+}
+
+### Update menu item availability only
+PATCH http://localhost:3000/api/menu-items/1/availability
+Content-Type: application/json
+
+{
+  "is_available": false
+}
+
+### Delete menu item
+DELETE http://localhost:3000/api/menu-items/1

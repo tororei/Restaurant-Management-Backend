@@ -1,0 +1,47 @@
+//default route
+###
+GET http://localhost:3000/
+
+//Getting all users
+###
+GET http://localhost:3000/api/users
+
+//Getting a user by id
+###
+GET http://localhost:3000/api/users/1
+
+//Updating existing user 
+###
+PUT http://localhost:3000/api/users/1
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "first_name": "sohn",
+  "last_name": "Kamau",
+  "email": "john.kamau@gmail.com",
+  "phone_number": "+254712345678",
+  "user_type": "user"
+}
+
+//Registering a new user
+###
+###
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "first_name": "pohn",
+  "last_name": "Doe",
+  "email": "ohn@gmail.com",
+    "phone_number": "+254700123456",
+    "password": "securepassword"
+}
+
+//deleting a user by id
+###
+DELETE http://localhost:3000/api/users/16
+
+
+
+

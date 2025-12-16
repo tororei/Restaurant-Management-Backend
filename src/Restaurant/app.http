@@ -1,0 +1,45 @@
+### Get all restaurants
+GET http://localhost:3000/api/restaurants
+
+### Get restaurant by ID
+GET http://localhost:3000/api/restaurants/1
+
+### Create new restaurant
+POST http://localhost:3000/api/restaurants
+Content-Type: application/json
+
+{
+  "name": "Italian Bistro",
+  "description": "Authentic Italian cuisine with fresh ingredients",
+  "address": "123 Main Street",
+  "city": "New York",
+  "phone_number": "+1234567890",
+  "email": "info@italianbistro.com",
+  "opening_time": "11:00:00",
+  "closing_time": "22:00:00",
+  "cuisine_type": "Italian",
+  "is_active": true
+}
+
+### Update restaurant
+PUT http://localhost:3000/api/restaurants/1
+Content-Type: application/json
+
+{
+  "name": "Updated Italian Bistro",
+  "description": "Updated description with new menu items",
+  "address": "123 Main Street",
+  "city": "New York",
+  "phone_number": "+1234567890",
+  "email": "contact@italianbistro.com",
+  "opening_time": "10:00:00",
+  "closing_time": "23:00:00",
+  "cuisine_type": "Italian Fusion",
+  "is_active": true
+}
+
+### Delete restaurant
+DELETE http://localhost:3000/api/restaurants/1
+
+
+

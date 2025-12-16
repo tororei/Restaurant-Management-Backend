@@ -1,0 +1,40 @@
+### Get all categories
+GET http://localhost:3000/api/categories
+
+### Get category by ID
+GET http://localhost:3000/api/categories/1
+
+### Get categories by restaurant ID
+GET http://localhost:3000/api/restaurants/1/categories
+
+### Create new category
+POST http://localhost:3000/api/categories
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "name": "Appetizers",
+  "description": "Start your meal with our delicious appetizers",
+  "is_active": true
+}
+
+### Update category
+PUT http://localhost:3000/api/categories/1
+Content-Type: application/json
+
+{
+  "restaurant_id": 1,
+  "name": "Starters",
+  "description": "Updated description for starters category",
+  "is_active": true
+}
+
+### Delete category
+DELETE http://localhost:3000/api/categories/1
+
+
+
+  
+
+          
+

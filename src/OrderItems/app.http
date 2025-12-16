@@ -1,0 +1,37 @@
+              //order items
+### Get all order items
+GET http://localhost:3000/api/order-items
+
+### Get order item by ID
+GET http://localhost:3000/api/order-items/1
+
+### Get order items by order ID
+GET http://localhost:3000/api/orders/1/order-items
+
+### Create new order item
+POST http://localhost:3000/api/order-items
+Content-Type: application/json
+
+{
+  "order_id": 1,
+  "menu_item_id": 1,
+  "quantity": 2,
+  "unit_price": 15.99,
+  "total_price": 31.98
+}
+
+### Update order item
+PUT http://localhost:3000/api/order-items/1
+Content-Type: application/json
+
+{
+  "order_id": 1,
+  "menu_item_id": 1,
+  "quantity": 3,
+  "unit_price": 15.99,
+  "total_price": 47.97
+}
+
+### Delete order item
+DELETE http://localhost:3000/api/order-items/1
+
